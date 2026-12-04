@@ -29,10 +29,10 @@ const router = express.Router();
  *             properties:
  *               usuario:
  *                 type: string
- *                 example: pamalm@correo.com
+ *                 example: persona@example.invalid
  *               contrasenia:
  *                 type: string
- *                 example: pamalm
+ *                 format: password
  *     responses:
  *       200:
  *         description: Token y datos del usuario

@@ -87,10 +87,17 @@ function actualizarContrasenia(id, hash) {
     .then((r) => r.rows[0] || null);
 }
 
-function actualizarAvatar(id, avatar) {
+function actualizarAvatar(id, { nombre, datos = null, tipo = null }) {
   return pool
-    .query(`UPDATE usuarios SET avatar = $1 WHERE id_usuario = $2
-            RETURNING id_usuario, avatar`, [avatar, id])
+    .query(`UPDATE usuarios SET avatar = $1, avatar_imagen = $2, avatar_tipo = $3
+            WHERE id_usuario = $4 RETURNING id_usuario, avatar`, [nombre, datos, tipo, id])
+    .then((r) => r.rows[0] || null);
+}
+
+function buscarAvatar(nombre) {
+  return pool
+    .query(`SELECT avatar_imagen, avatar_tipo FROM usuarios
+            WHERE avatar = $1 AND activo = 1 AND avatar_imagen IS NOT NULL`, [nombre])
     .then((r) => r.rows[0] || null);
 }
 
@@ -111,5 +118,6 @@ export {
   actualizar,
   actualizarContrasenia,
   actualizarAvatar,
+  buscarAvatar,
   desactivar,
 };

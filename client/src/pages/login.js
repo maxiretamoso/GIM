@@ -14,6 +14,7 @@ export async function pintar(zona) {
       <section class="login-marca">
         <img src="/logo-muni.png" alt="Municipalidad de Concordia">
         <h1>Gestión de Incidencias Municipales</h1>
+        <p>Demostración académica · Universidad Nacional de Entre Ríos</p>
       </section>
 
       <section class="login-formulario">

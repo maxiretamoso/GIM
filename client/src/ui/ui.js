@@ -117,7 +117,10 @@ export function paginacion(
 }
 
 export function urlDelAvatar(archivo) {
-  return archivo ? `${URL_SERVIDOR}/publico/avatares/${archivo}` : "";
+  if (!/^(?:predefinidos\/caricatura-\d{2}\.svg|avatar-[a-z0-9-]+\.(?:jpe?g|png|webp))$/.test(archivo ?? "")) {
+    return "";
+  }
+  return `${URL_SERVIDOR}/publico/avatares/${archivo}`;
 }
 
 function iniciales(usuario) {

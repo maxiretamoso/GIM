@@ -9,6 +9,7 @@ import rateLimit from "express-rate-limit";
 import swaggerUi from "swagger-ui-express";
 
 import { especificacion } from "./config/swagger.js";
+import { mostrarAvatarSubido } from "./controllers/usuarios.controller.js";
 import { PREFIJO_API } from "../shared/constantes.js";
 import validarEntorno from "./utils/validarEntorno.js";
 import rutasAuth from "./routes/auth.js";
@@ -29,29 +30,28 @@ validarEntorno();
 
 const app = express();
 
+if (process.env.VERCEL) app.set("trust proxy", 1);
+
 app.use(helmet({ crossOriginResourcePolicy: { policy: "cross-origin" } }));
 
 const PUERTO = process.env.PORT || 3000;
 
-// Sin CLIENT_URL se acepta cualquier origen (desarrollo).
-const origenesPermitidos = (process.env.CLIENT_URL || "")
-  .split(",")
-  .map((origen) => origen.trim())
-  .filter(Boolean);
-
-// Swagger se sirve desde la propia API, así que su origen siempre se acepta.
-const origenesPropios = [
-  `http://localhost:${PUERTO}`,
-  `http://127.0.0.1:${PUERTO}`,
+const enProduccion = process.env.NODE_ENV === "production";
+const origenesConfigurados = (process.env.CLIENT_URL || "").split(",").map((valor) => valor.trim()).filter(Boolean);
+const origenesVercel = [process.env.VERCEL_URL, process.env.VERCEL_PROJECT_PRODUCTION_URL]
+  .filter(Boolean)
+  .map((host) => `https://${host}`);
+const origenesPropios = enProduccion ? origenesVercel : [
+  `http://localhost:${PUERTO}`, `http://127.0.0.1:${PUERTO}`,
 ];
 
 app.use(
   cors({
     origin(origen, devolver) {
-      if (!origen || origenesPermitidos.length === 0)
+      if (!origen || (!enProduccion && origenesConfigurados.length === 0))
         return devolver(null, true);
       if (
-        origenesPermitidos.includes(origen) ||
+        origenesConfigurados.includes(origen) ||
         origenesPropios.includes(origen)
       )
         return devolver(null, true);
@@ -64,7 +64,10 @@ app.use(
 app.use(express.json());
 app.use(morgan("dev"));
 
-app.use("/publico", express.static(path.join(import.meta.dirname, "publico")));
+app.get("/publico/avatares/:archivo", mostrarAvatarSubido);
+if (!process.env.VERCEL) {
+  app.use("/publico", express.static(path.join(import.meta.dirname, "publico")));
+}
 
 const limitadorDeLogin = rateLimit({
   windowMs: 15 * 60 * 1000,
@@ -108,11 +111,6 @@ app.use((req, res) => {
 });
 
 app.use((err, req, res, next) => {
-  if (err.code === "LIMIT_FILE_SIZE") {
-    return res
-      .status(400)
-      .json({ error: "El archivo supera el tamaño máximo de 2 MB" });
-  }
   // 23503: violación de clave foránea en PostgreSQL
   if (err.code === "23503") {
     return res
@@ -128,7 +126,11 @@ app.use((err, req, res, next) => {
   });
 });
 
-app.listen(PUERTO, () => {
-  console.log(`API escuchando en http://localhost:${PUERTO}${PREFIJO_API}`);
-  console.log(`Documentación en http://localhost:${PUERTO}/api-docs`);
-});
+if (import.meta.main) {
+  app.listen(PUERTO, () => {
+    console.log(`API escuchando en http://localhost:${PUERTO}${PREFIJO_API}`);
+    console.log(`Documentación en http://localhost:${PUERTO}/api-docs`);
+  });
+}
+
+export default app;

@@ -1,31 +1,70 @@
-import multer from "multer";
-import path from "path";
-import fs from "fs";
+import { randomUUID } from "node:crypto";
 import { crearError } from "./httpError.js";
 
-const uploadDir = path.join(import.meta.dirname, "..", "publico", "avatares");
-if (!fs.existsSync(uploadDir)) fs.mkdirSync(uploadDir, { recursive: true });
+const MAX_AVATAR = 2 * 1024 * 1024;
+const MAX_MULTIPART = MAX_AVATAR + 16 * 1024;
+const TIPOS = {
+  "image/jpeg": ["jpg", Buffer.from("ffd8ff", "hex")],
+  "image/png": ["png", Buffer.from("89504e470d0a1a0a", "hex")],
+  "image/webp": ["webp", Buffer.from("52494646", "hex")],
+};
 
-const EXTENSIONES = [".jpg", ".jpeg", ".png", ".webp"];
+async function leerAvatar(req, res, next) {
+  if (!req.is("multipart/form-data")) return next();
+  const errorDemasiadoGrande = () => crearError(400, "El archivo supera el tamaño máximo de 2 MB");
+  if (Number(req.get("content-length")) > MAX_MULTIPART) throw errorDemasiadoGrande();
 
-const storage = multer.diskStorage({
-  destination: (req, file, cb) => cb(null, uploadDir),
-  filename: (req, file, cb) => {
-    const ext = path.extname(file.originalname).toLowerCase();
-    cb(null, `avatar-${req.params.id}-${Date.now()}${ext}`);
-  },
-});
-
-const uploadAvatar = multer({
-  storage,
-  limits: { fileSize: 2 * 1024 * 1024 },
-  fileFilter: (req, file, cb) => {
-    const ext = path.extname(file.originalname).toLowerCase();
-    if (!file.mimetype.startsWith("image/") || !EXTENSIONES.includes(ext)) {
-      return cb(crearError(400, "Solo se permiten imágenes jpg, png o webp"));
+  const trozos = [];
+  let total = 0;
+  for await (const trozo of req.iterator({ destroyOnReturn: false })) {
+    total += trozo.length;
+    if (total > MAX_MULTIPART) {
+      req.resume();
+      throw errorDemasiadoGrande();
     }
-    cb(null, true);
-  },
-});
+    trozos.push(trozo);
+  }
 
-export { uploadAvatar, uploadDir };
+  let formulario;
+  try {
+    formulario = await new Response(Buffer.concat(trozos, total), {
+      headers: { "Content-Type": req.get("content-type") },
+    }).formData();
+  } catch {
+    throw crearError(400, "El formulario de avatar no es válido");
+  }
+
+  const imagen = formulario.get("avatar");
+  const predefinido = formulario.get("predefinido");
+  if (
+    formulario.getAll("avatar").length > 1 || formulario.getAll("predefinido").length > 1 ||
+    [...formulario.keys()].some((campo) => campo !== "avatar" && campo !== "predefinido") ||
+    (predefinido !== null && typeof predefinido !== "string")
+  ) {
+    throw crearError(400, "El formulario de avatar no es válido");
+  }
+
+  if (imagen !== null) {
+    if (!(imagen instanceof File) || !Object.hasOwn(TIPOS, imagen.type)) {
+      throw crearError(400, "Solo se permiten imágenes jpg, png o webp");
+    }
+    if (imagen.size > MAX_AVATAR) throw errorDemasiadoGrande();
+    const datos = Buffer.from(await imagen.arrayBuffer());
+    const [extension, firma] = TIPOS[imagen.type];
+    if (
+      !datos.subarray(0, firma.length).equals(firma) ||
+      (extension === "webp" && datos.toString("ascii", 8, 12) !== "WEBP")
+    ) {
+      throw crearError(400, "La imagen no coincide con el formato indicado");
+    }
+    req.avatarSubido = {
+      nombre: `avatar-${randomUUID()}.${extension}`,
+      datos,
+      tipo: imagen.type,
+    };
+  }
+  req.body = predefinido === null ? {} : { predefinido };
+  next();
+}
+
+export { leerAvatar };

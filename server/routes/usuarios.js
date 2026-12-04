@@ -3,7 +3,7 @@ import { body, param, query } from "express-validator";
 import verificarToken from "../middlewares/verificarToken.js";
 import verificarRol from "../middlewares/verificarRol.js";
 import * as usuariosController from "../controllers/usuarios.controller.js";
-import { uploadAvatar } from "../utils/avatarUpload.js";
+import { leerAvatar } from "../utils/avatarUpload.js";
 import { ROLES } from "../../shared/constantes.js";
 import { AVATARES_PREDEFINIDOS } from "../config/avatares.js";
 
@@ -201,11 +201,11 @@ router.delete(
  */
 router.patch(
   "/:id/avatar",
+  leerAvatar,
   [
     param("id").isInt({ min: 1 }),
     body("predefinido").optional().isIn(AVATARES_PREDEFINIDOS).withMessage("Ese avatar no existe"),
   ],
-  uploadAvatar.single("avatar"),
   usuariosController.subirAvatar
 );
 
