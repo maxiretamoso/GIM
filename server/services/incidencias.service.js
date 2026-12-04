@@ -120,7 +120,7 @@ async function finalizar(id, descripcionResolucion, solicitante) {
   if (!actualizada) throw crearError(409, CAMBIO_SIMULTANEO);
 
   // El correo sale en segundo plano para no demorar la respuesta.
-  enviarNotificacionDeIncidencia({
+  await enviarNotificacionDeIncidencia({
     incidencia,
     estado: "finalizada",
     resolucion: descripcionResolucion,
@@ -149,7 +149,7 @@ async function cancelar(id, solicitante) {
   });
   if (!actualizada) throw crearError(409, CAMBIO_SIMULTANEO);
 
-  enviarNotificacionDeIncidencia({ incidencia, estado: "cancelada" });
+  await enviarNotificacionDeIncidencia({ incidencia, estado: "cancelada" });
 
   return actualizada;
 }
