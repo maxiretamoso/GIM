@@ -32,11 +32,13 @@ export function fechaHora(iso) {
   });
 }
 
-export function cargando(texto = "Cargando...") {
-  return `<p class="cargando" role="status" aria-live="polite">
-    <span class="spinner-border spinner-border-sm" aria-hidden="true"></span>
-    ${esc(texto)}
-  </p>`;
+export function cargando(texto = "Cargando...", vista = "lista") {
+  return `<div class="cargando" data-vista="${esc(vista)}" role="status">
+    <p>${esc(texto)}</p>
+    <div class="esqueleto" aria-hidden="true">
+      <span></span><span></span><span></span><span></span>
+    </div>
+  </div>`;
 }
 
 export function mensajeError(texto, { fijo = false } = {}) {

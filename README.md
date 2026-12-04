@@ -59,14 +59,14 @@ Los valores salen de la tabla `usuarios` del script de la cátedra:
 
 ## Usuarios de prueba locales
 
-Son los que trae `database/incidencias_db.sql` para usar en local. La demo alojada tiene cuentas ficticias y contraseñas independientes.
+La copia local usa las cuentas del material de la cátedra. La demo alojada conserva los mismos perfiles y usa accesos privados.
 
-| Usuario | Contraseña | Nombre | Rol | Área |
-|---|---|---|---|---|
-| `pamalm@correo.com` | `pamalm` | Pamela Almeida | Director | Sistemas |
-| `carper@correo.com` | `carper` | Carlos Perez | Empleado de Sistemas | Sistemas |
-| `cargom@correo.com` | `cargom` | Carmen Gomez | Empleado de Sistemas | Sistemas |
-| `estren@correo.com` | `estren` | Esteban Reniero | Empleado Municipal | Legales |
+| Nombre | Rol | Área |
+|---|---|---|
+| Pamela Almeida | Director | Sistemas |
+| Carlos Pérez | Empleado de Sistemas | Sistemas |
+| Carmen Gómez | Empleado de Sistemas | Sistemas |
+| Esteban Reniero | Empleado Municipal | Legales |
 
 ## Estructura
 
@@ -144,6 +144,8 @@ database/
 **Avatares.** Cada usuario puede elegir uno de los avatares predefinidos (SVG con una animación suave hecha con CSS) o subir una foto de hasta 2 MB en JPG, PNG o WebP. La imagen se valida en la API y se guarda en PostgreSQL. Seleccionar otro avatar reemplaza la imagen guardada.
 
 Para habilitar la carga en una base local, aplicá `database/avatares-persistentes.sql` después de `database/incidencias_db.sql`. Si la base local ya existe, aplicá solo el script de avatares.
+
+Para ver los cuatro estados en una copia de la base de la cátedra, aplicá también `database/demo-catedra.sql`. El script usa las cuentas existentes, libera las incidencias pendientes que llegaron asignadas y agrega ejemplos con historial.
 
 **Cliente de una sola página.** El cliente es HTML, CSS, JavaScript y Bootstrap, sin framework. La navegación la resuelve `router.js` leyendo el `hash` de la URL y montando la pantalla correspondiente, así el menú, la barra superior y el manejo de sesión viven en un solo lugar. Cada pantalla es un módulo independiente en `src/pages/`.
 

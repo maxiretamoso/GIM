@@ -12,7 +12,7 @@ export async function pintar(zona) {
   contenedor.innerHTML = `
     <main class="pantalla-login">
       <section class="login-marca">
-        <img src="/logo-muni.png" alt="Municipalidad de Concordia">
+        <img src="/logo-gim.png" alt="GIM">
         <h1>Gestión de Incidencias Municipales</h1>
         <p>Demostración académica · Universidad Nacional de Entre Ríos</p>
       </section>
