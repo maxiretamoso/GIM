@@ -6,7 +6,7 @@ const LOGO = path.join(import.meta.dirname, "..", "assets", "logo-gim.png");
 const CID_LOGO = "logo-gim";
 
 const CIERRES = {
-  finalizada: { verbo: "fue resuelta", etiqueta: "Resuelta", fondo: "#e0edf3", texto: "#24556a" },
+  finalizada: { verbo: "fue resuelta", etiqueta: "Resuelta", fondo: "#eee7f1", texto: "#60496c" },
   cancelada: { verbo: "fue cancelada", etiqueta: "Cancelada", fondo: "#f7e8ed", texto: "#80374e" },
 };
 
@@ -30,8 +30,8 @@ function escapar(texto) {
 
 function fila(etiqueta, valor) {
   return `<tr>
-    <td style="padding:9px 0;border-bottom:1px solid #dce4ef;color:#596579;width:130px;vertical-align:top">${etiqueta}</td>
-    <td style="padding:9px 0;border-bottom:1px solid #dce4ef;color:#1e2a3e">${valor}</td>
+    <td style="padding:9px 0;border-bottom:1px solid #dfd4c9;color:#61544b;width:130px;vertical-align:top">${etiqueta}</td>
+    <td style="padding:9px 0;border-bottom:1px solid #dfd4c9;color:#302925">${valor}</td>
   </tr>`;
 }
 
@@ -52,18 +52,18 @@ function armarCorreoDeCierre({ incidencia, estado, resolucion }) {
   filas.push(fila("Responsable", responsable));
   if (estado === "finalizada" && resolucion) filas.push(fila("Resolución", escapar(resolucion)));
 
-  const html = `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#eef2f7;padding:24px 0;font-family:Arial,Helvetica,sans-serif">
+  const html = `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f4efe9;padding:24px 0;font-family:Arial,Helvetica,sans-serif">
   <tr><td align="center">
     <table role="presentation" width="560" cellpadding="0" cellspacing="0" style="max-width:560px;width:100%;background:#ffffff;border-radius:12px;overflow:hidden">
       <tr>
-        <td style="background:#263e63;padding:20px 28px">
+        <td style="background:#302925;padding:20px 28px">
           <img src="cid:${CID_LOGO}" alt="GIM" height="38" style="display:block;height:38px">
         </td>
       </tr>
       <tr>
         <td style="padding:28px 28px 8px">
-          <p style="margin:0 0 6px;font-size:15px;color:#1e2a3e">Hola, ${nombre}:</p>
-          <h1 style="margin:0 0 14px;font-size:21px;color:#24556a">Tu incidencia #${numero} ${cierre.verbo}</h1>
+          <p style="margin:0 0 6px;font-size:15px;color:#302925">Hola, ${nombre}:</p>
+          <h1 style="margin:0 0 14px;font-size:21px;color:#493832">Tu incidencia #${numero} ${cierre.verbo}</h1>
           <span style="display:inline-block;padding:4px 12px;border-radius:12px;background:${cierre.fondo};color:${cierre.texto};font-size:13px;font-weight:bold">${cierre.etiqueta}</span>
         </td>
       </tr>
@@ -75,7 +75,7 @@ function armarCorreoDeCierre({ incidencia, estado, resolucion }) {
         </td>
       </tr>
       <tr>
-        <td style="padding:16px 28px;background:#fbfcfe;font-size:12px;color:#596579">
+        <td style="padding:16px 28px;background:#fdfaf6;font-size:12px;color:#61544b">
           Gestión de Incidencias Municipales · Área de Sistemas<br>
           Este es un mensaje automático, no hace falta responderlo.
         </td>

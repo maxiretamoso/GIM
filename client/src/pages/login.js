@@ -27,11 +27,11 @@ export async function pintar(zona) {
           </div>
 
           <div class="mb-3">
-            <div class="login-etiqueta-contrasenia">
-              <label class="form-label" for="contrasenia">Contraseña</label>
+            <label class="form-label" for="contrasenia">Contraseña</label>
+            <div class="login-campo-contrasenia">
+              <input class="form-control" type="password" id="contrasenia" name="contrasenia" placeholder="Contraseña" autocomplete="current-password">
               <button type="button" class="mostrar-contrasenia" aria-label="Mostrar u ocultar contraseña" aria-controls="contrasenia" aria-pressed="false">Mostrar</button>
             </div>
-            <input class="form-control" type="password" id="contrasenia" name="contrasenia" placeholder="Contraseña" autocomplete="current-password">
           </div>
 
           <button class="btn btn-gim w-100" type="submit" id="boton-ingresar">Ingresar</button>

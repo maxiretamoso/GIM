@@ -5,13 +5,13 @@ import { ESTADOS, PRIORIDADES, ZONA_HORARIA } from "../../shared/constantes.js";
 const LOGO = path.join(import.meta.dirname, "..", "assets", "logo-gim.png");
 
 const COLOR = {
-  acento: "#263856",
-  acentoOscuro: "#243450",
-  acentoSuave: "#e9eef6",
-  texto: "#1c283c",
-  textoSuave: "#596579",
-  borde: "#d9e1eb",
-  fila: "#f5f7fa",
+  acento: "#302925",
+  acentoOscuro: "#493832",
+  acentoSuave: "#eee1d7",
+  texto: "#302925",
+  textoSuave: "#61544b",
+  borde: "#dfd4c9",
+  fila: "#f4efe9",
 };
 
 // En el detalle van las siglas para dejarle lugar al artículo y al pedido; el resumen las explica.
@@ -51,7 +51,7 @@ function encabezado(doc, subtitulo) {
   doc.rect(0, 0, ancho, 96).fill(COLOR.acento);
   doc.image(LOGO, MARGEN, 26, { height: 44 });
 
-  doc.fillColor("#ffffff").font("Helvetica-Bold").fontSize(20)
+  doc.fillColor("#fcf8f1").font("Helvetica-Bold").fontSize(20)
     .text("Reporte de incidencias", 0, 30, { width: ancho - MARGEN, align: "right" });
   doc.font("Helvetica").fontSize(9.5)
     .text(subtitulo, 0, 56, { width: ancho - MARGEN, align: "right" })
@@ -60,7 +60,7 @@ function encabezado(doc, subtitulo) {
   doc.y = 96;
 }
 
-// Título de sección en azul con una línea fina debajo. "espacioAntes" separa del bloque anterior.
+// Título de sección con una línea fina debajo. "espacioAntes" separa del bloque anterior.
 function titulo(doc, texto, { x = MARGEN, ancho = anchoUtil(doc), tamanio = 13, espacioAntes = 30 } = {}) {
   asegurarEspacio(doc, espacioAntes + 90);
   const y = doc.y + espacioAntes;
@@ -96,7 +96,7 @@ function textoDeCelda(doc, texto, x, y, ancho, alinear) {
   });
 }
 
-// Tabla con encabezado azul, filas alternadas y bordes en cada celda; si no entra, sigue en
+// Tabla con encabezado destacado, filas alternadas y bordes en cada celda; si no entra, sigue en
 // otra página repitiendo el encabezado.
 function tabla(doc, columnas, filas, { x: xTabla = MARGEN, ancho: anchoTotal = anchoUtil(doc) } = {}) {
   const anchos = columnas.map((c) => c.ancho * anchoTotal);
