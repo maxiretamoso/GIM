@@ -39,6 +39,7 @@ export async function pintar(zona, abrirDemo = false) {
           <div class="zona-error"></div>
           <details class="acceso-demo"${abrirDemo ? " open" : ""}>
             <summary>Probar GIM con una cuenta demo</summary>
+            <p class="demo-limites">Podés consultar las pantallas de tu rol y cambiar la foto de la cuenta demo. La edición de incidencias, catálogos, usuarios y contraseñas requiere acceso privado.</p>
             <p class="demo-clave">Clave compartida <code>${CLAVE_DEMO}</code></p>
             <ul class="demo-cuentas">
               ${CUENTAS_DEMO.map(({ usuario, nombre }) => `<li>

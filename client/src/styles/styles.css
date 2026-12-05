@@ -537,6 +537,8 @@ h3 {
 
 .acceso-demo summary { cursor: pointer; color: var(--gim-acento-texto); font-weight: 600; }
 .demo-clave { margin: 10px 0; font-size: .875rem; }
+.demo-limites { margin: 10px 0; color: var(--gim-texto-suave); font-size: .875rem; }
+.demo-aviso { margin: -8px 0 16px; padding: 8px 12px; border-inline-start: 3px solid var(--gim-foco); background: var(--gim-acento-suave); font-size: .875rem; }
 .demo-cuentas { list-style: none; margin: 0; padding: 0; }
 .demo-cuentas li {
     display: grid;

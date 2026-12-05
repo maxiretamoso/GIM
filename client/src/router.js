@@ -85,6 +85,7 @@ function estructuraHtml(rutaActual, usuario) {
           </button>
         </div>
       </header>
+      ${usuario.demo ? '<p class="demo-aviso">Modo demo · Consulta por rol y cambio de foto de perfil.</p>' : ""}
       <main id="contenido-principal"></main>
     </div>
   </div>`;
