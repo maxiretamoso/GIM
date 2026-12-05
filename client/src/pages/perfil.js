@@ -1,5 +1,5 @@
 import { api } from "../api.js";
-import { actualizarUsuarioGuardado } from "../auth/session.js";
+import { actualizarUsuarioGuardado, leerUsuario } from "../auth/session.js";
 import { NOMBRES_ROL, esc, cargando, mensajeError, urlDelAvatar, avatarHtml } from "../ui/ui.js";
 
 const TAMANIO_MAXIMO = 2 * 1024 * 1024;
@@ -121,7 +121,7 @@ export async function pintar(zona) {
       </dl>
     </section>
 
-    <section class="tarjeta-perfil tarjeta-contrasenia">
+    ${leerUsuario()?.demo ? "" : `<section class="tarjeta-perfil tarjeta-contrasenia">
       <button class="encabezado-contrasenia" type="button" id="abrir-contrasenia"
         aria-controls="form-contrasenia" aria-expanded="false">
         <span class="icono-titulo">${ICONO_CANDADO}</span><span>Cambiar contraseña</span>
@@ -134,7 +134,7 @@ export async function pintar(zona) {
         <button class="btn btn-gim w-100" type="submit" id="boton-contrasenia">Guardar contraseña</button>
       </form>
       <div class="zona-contrasenia"></div>
-    </section>
+    </section>`}
 
     ${ventanaCambiarFoto()}
 
@@ -165,12 +165,12 @@ export async function pintar(zona) {
 
   const formulario = contenedor.querySelector("#form-contrasenia");
   const abrir = contenedor.querySelector("#abrir-contrasenia");
-  abrir.addEventListener("click", () => {
+  abrir?.addEventListener("click", () => {
     contenedor.querySelector(".zona-contrasenia").replaceChildren();
     mostrarFormularioContrasenia(formulario, abrir, formulario.hidden);
   });
-  formulario.addEventListener("submit", cambiarContrasenia);
-  contenedor.querySelector("#form-contrasenia").addEventListener("click", alternarVisibilidad);
+  formulario?.addEventListener("submit", cambiarContrasenia);
+  formulario?.addEventListener("click", alternarVisibilidad);
 }
 
 function botonesDeAvatares() {

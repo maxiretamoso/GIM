@@ -16,27 +16,27 @@ function esMunicipal(usuario) {
 }
 
 export function puedeCrearIncidencias(usuario) {
-  return esMunicipal(usuario);
+  return !usuario.demo && esMunicipal(usuario);
 }
 
 export function puedeCancelar(usuario, incidencia) {
-  if (incidencia.id_estado !== ESTADOS.PENDIENTE) return false;
+  if (usuario.demo || incidencia.id_estado !== ESTADOS.PENDIENTE) return false;
   if (esDirector(usuario)) return true;
   return esMunicipal(usuario) && incidencia.creado_por === usuario.id_usuario;
 }
 
 export function puedeFinalizar(usuario, incidencia) {
   const sinResolver = SIN_RESOLVER.includes(incidencia.id_estado);
-  return sinResolver && esDeSistemas(usuario) && incidencia.asignado_a === usuario.id_usuario;
+  return !usuario.demo && sinResolver && esDeSistemas(usuario) && incidencia.asignado_a === usuario.id_usuario;
 }
 
 export function puedeAsignar(usuario, incidencia) {
   const sinResolver = SIN_RESOLVER.includes(incidencia.id_estado);
-  return sinResolver && esDirector(usuario);
+  return !usuario.demo && sinResolver && esDirector(usuario);
 }
 
 export function puedeGestionarUsuarios(usuario) {
-  return esDirector(usuario);
+  return !usuario.demo && esDirector(usuario);
 }
 
 export function rutaDeInicio(usuario) {

@@ -3,6 +3,8 @@ import jwt from "jsonwebtoken";
 import bcrypt from "bcryptjs";
 import * as usuariosDatos from "../datos/usuarios.datos.js";
 import { crearError } from "../utils/httpError.js";
+import { conDatosDemo } from "../db/index.js";
+import { esCuentaDemo } from "../../shared/cuentasDemo.js";
 
 const HORAS_DE_SESION = "8h";
 
@@ -30,15 +32,15 @@ function hashearContrasenia(contrasenia) {
   return bcrypt.hash(contrasenia, 10);
 }
 
-function firmarToken(usuario) {
+function firmarToken(usuario, demo) {
   return jwt.sign(
-    { id_usuario: usuario.id_usuario, rol: usuario.rol },
+    { id_usuario: usuario.id_usuario, rol: usuario.rol, demo },
     process.env.JWT_SECRET,
     { expiresIn: HORAS_DE_SESION, subject: usuario.usuario },
   );
 }
 
-async function login(usuario, contrasenia) {
+async function autenticar(usuario, contrasenia, demo) {
   const encontrado = await usuariosDatos.buscarCredenciales(usuario);
   if (!encontrado) throw crearError(401, "Usuario o contraseña incorrectos");
 
@@ -52,7 +54,7 @@ async function login(usuario, contrasenia) {
     throw crearError(403, "El usuario está dado de baja");
 
   return {
-    token: firmarToken(encontrado),
+    token: firmarToken(encontrado, demo),
     usuario: {
       id_usuario: encontrado.id_usuario,
       nombres: encontrado.nombres,
@@ -60,8 +62,15 @@ async function login(usuario, contrasenia) {
       usuario: encontrado.usuario,
       avatar: encontrado.avatar,
       rol: encontrado.rol,
+      demo,
     },
   };
+}
+
+function login(usuario, contrasenia) {
+  return esCuentaDemo(usuario)
+    ? conDatosDemo(() => autenticar(usuario, contrasenia, true))
+    : autenticar(usuario, contrasenia, false);
 }
 
 async function cambiarContrasenia(idUsuario, actual, nueva) {
@@ -88,6 +97,7 @@ async function validarSesion(datosDelToken) {
     id_usuario: usuario.id_usuario,
     rol: usuario.rol,
     id_area: usuario.id_area,
+    demo: datosDelToken.demo === true,
   };
 }
 

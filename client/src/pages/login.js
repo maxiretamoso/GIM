@@ -3,10 +3,11 @@ import { guardarSesion } from "../auth/session.js";
 import { rutaDeInicio } from "../auth/permisos.js";
 import { mensajeError } from "../ui/ui.js";
 import { botonTema, activarBotonTema } from "../ui/tema.js";
+import { CLAVE_DEMO, CUENTAS_DEMO } from "../../../shared/cuentasDemo.js";
 
 let contenedor = null;
 
-export async function pintar(zona) {
+export async function pintar(zona, abrirDemo = false) {
   contenedor = zona;
 
   contenedor.innerHTML = `
@@ -36,7 +37,17 @@ export async function pintar(zona) {
 
           <button class="btn btn-gim w-100" type="submit" id="boton-ingresar">Ingresar</button>
           <div class="zona-error"></div>
-          <div class="acceso-demo"><a href="#/demo">Ver la demo de solo lectura</a></div>
+          <details class="acceso-demo"${abrirDemo ? " open" : ""}>
+            <summary>Probar GIM con una cuenta demo</summary>
+            <p class="demo-clave">Clave compartida <code>${CLAVE_DEMO}</code></p>
+            <ul class="demo-cuentas">
+              ${CUENTAS_DEMO.map(({ usuario, nombre }) => `<li>
+                <span><strong>${nombre}</strong><code>${usuario}</code></span>
+                <button type="button" class="btn btn-outline-secondary btn-sm" data-demo="${usuario}"
+                  aria-label="Entrar como ${nombre}">Entrar</button>
+              </li>`).join("")}
+            </ul>
+          </details>
         </form>
       </section>
     </main>`;
@@ -51,6 +62,15 @@ export async function pintar(zona) {
     verContrasenia.textContent = visible ? "Ocultar" : "Mostrar";
   });
   contenedor.querySelector("form").addEventListener("submit", manejarEnvio);
+  contenedor.querySelectorAll("[data-demo]").forEach((boton) => {
+    boton.addEventListener("click", () => {
+      const formulario = boton.form;
+      if (formulario.querySelector("#boton-ingresar").disabled) return;
+      formulario.elements.usuario.value = boton.dataset.demo;
+      formulario.elements.contrasenia.value = CLAVE_DEMO;
+      formulario.requestSubmit();
+    });
+  });
   contenedor.querySelector("#usuario").focus();
 }
 

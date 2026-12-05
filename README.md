@@ -8,7 +8,7 @@ Aplicación web para que el área de Sistemas de un municipio registre, asigne, 
 
 ## Demo pública
 
-La demo usa una clave de visita que se muestra en la pantalla de ingreso. Permite recorrer el panel, las incidencias, los catálogos, los perfiles de usuario y los reportes en modo de solo lectura. Las incidencias son ejemplos y los perfiles muestran el nombre y el rol. La gestión y las modificaciones requieren las credenciales privadas de las cuentas originales. [Ver la demo](https://gestion-incidencias-municipales.vercel.app/#/demo)
+La pantalla de ingreso muestra una cuenta para cada rol de demostración. Cada cuenta usa las pantallas y los permisos de consulta de su rol, con artículos, incidencias e historial ya cargados. La única modificación disponible para visitantes es su foto de perfil. Cada foto pertenece a la cuenta demo compartida. Las tres cuentas y sus datos residen en el esquema independiente `gim_visita`. [Ver la demo](https://gestion-incidencias-municipales.vercel.app/#/demo)
 
 ## Funcionalidades
 
@@ -150,6 +150,8 @@ database/
 Para habilitar la carga en una base local, aplicá `database/avatares-persistentes.sql` después de `database/incidencias_db.sql`. Si la base local ya existe, aplicá solo el script de avatares.
 
 Para ver los cuatro estados en una copia de la base de la cátedra, aplicá también `database/demo-catedra.sql`. El script usa las cuentas existentes, libera las incidencias pendientes que llegaron asignadas y agrega ejemplos con historial.
+
+Para preparar las cuentas públicas, ejecutá `database/visita.sql` con acceso administrativo después del script de avatares. En la misma conexión, configurá `gim.esquema_base` con el esquema de la aplicación y `gim.rol_visita` con el usuario PostgreSQL que usa el servidor. El esquema de origen predeterminado es `public`.
 
 **Cliente de una sola página.** El cliente es HTML, CSS, JavaScript y Bootstrap, sin framework. La navegación la resuelve `router.js` leyendo el `hash` de la URL y montando la pantalla correspondiente, así el menú, la barra superior y el manejo de sesión viven en un solo lugar. Cada pantalla es un módulo independiente en `src/pages/`.
 

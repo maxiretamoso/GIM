@@ -114,21 +114,21 @@ export async function pintar(zona, parametros = new URLSearchParams()) {
       <ul class="nav nav-pills pestanias-catalogo mb-3">${pestanias(usuario, clave)}</ul>
       <div class="barra-herramientas">
         <input class="form-control buscador-catalogo" type="search" placeholder="Buscar ${cfg.singular}..." aria-label="Buscar ${cfg.singular}">
-        <button type="button" class="btn btn-gim" id="boton-agregar">+ Agregar ${cfg.singular}</button>
+        ${usuario.demo ? "" : `<button type="button" class="btn btn-gim" id="boton-agregar">+ Agregar ${cfg.singular}</button>`}
       </div>
       <div class="zona-error"></div>
       <div class="tabla-scroll zona-tabla">${cargando(`Cargando ${cfg.titulo.toLowerCase()}...`)}</div>
     </div>
-    ${ventanaDeFormulario()}`;
+    ${usuario.demo ? "" : ventanaDeFormulario()}`;
 
   contenedor.querySelector(".buscador-catalogo").addEventListener("input", (e) => {
     busqueda = e.target.value;
     pagina = 1;
     pintarTabla();
   });
-  contenedor.querySelector("#boton-agregar").addEventListener("click", () => abrirFormulario(null));
+  contenedor.querySelector("#boton-agregar")?.addEventListener("click", () => abrirFormulario(null));
   contenedor.querySelector(".zona-tabla").addEventListener("click", manejarAccion);
-  contenedor.querySelector("#form-catalogo").addEventListener("submit", guardar);
+  contenedor.querySelector("#form-catalogo")?.addEventListener("submit", guardar);
 
   await recargar();
 }
@@ -146,6 +146,7 @@ async function recargar() {
 }
 
 function pintarTabla() {
+  const editable = !leerUsuario()?.demo;
   const buscado = busqueda.trim().toLowerCase();
   const visibles = items.filter((item) =>
     cfg.columnas.some(([campo]) => String(item[campo] ?? "").toLowerCase().includes(buscado))
@@ -159,21 +160,21 @@ function pintarTabla() {
         .map(
           (item) => `<tr>
             ${cfg.columnas.map(([campo]) => `<td>${esc(item[campo])}</td>`).join("")}
-            <td class="celda-acciones">
+            ${editable ? `<td class="celda-acciones">
               <button type="button" class="btn btn-editar btn-sm" data-accion="editar" data-id="${item[cfg.campoId]}">Editar</button>
               <button type="button" class="btn btn-eliminar btn-sm" data-accion="eliminar" data-id="${item[cfg.campoId]}">Dar de baja</button>
-            </td>
+            </td>` : ""}
           </tr>`
         )
         .join("")
-    : `<tr><td colspan="${cfg.columnas.length + 1}">${
+    : `<tr><td colspan="${cfg.columnas.length + Number(editable)}">${
         buscado ? "No hay resultados para la búsqueda." : `Todavía no hay ${cfg.titulo.toLowerCase()} cargados.`
       }</td></tr>`;
 
   contenedor.querySelector(".zona-tabla").innerHTML = `
     <table>
       <thead>
-        <tr>${cfg.columnas.map(([, titulo]) => `<th>${titulo}</th>`).join("")}<th class="columna-acciones">Acciones</th></tr>
+        <tr>${cfg.columnas.map(([, titulo]) => `<th>${titulo}</th>`).join("")}${editable ? '<th class="columna-acciones">Acciones</th>' : ""}</tr>
       </thead>
       <tbody>${filas}</tbody>
     </table>

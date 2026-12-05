@@ -1,4 +1,5 @@
 import { PREFIJO_API } from "../../shared/constantes.js";
+import { conDatosDemo } from "../db/index.js";
 import * as usuariosService from "../services/usuarios.service.js";
 import { responderSiHayErroresDeValidacion } from "../utils/validarSolicitud.js";
 import { archivoDelPredefinido } from "../config/avatares.js";
@@ -48,7 +49,8 @@ async function subirAvatar(req, res) {
 async function mostrarAvatarSubido(req, res, next) {
   const { archivo } = req.params;
   if (!/^avatar-[a-f0-9-]{36}\.(?:jpg|png|webp)$/.test(archivo)) return next();
-  const avatar = await usuariosService.buscarAvatar(archivo);
+  const avatar = await usuariosService.buscarAvatar(archivo)
+    ?? await conDatosDemo(() => usuariosService.buscarAvatar(archivo));
   if (!avatar) return next();
   res.set("Cache-Control", "private, no-store");
   res.type(avatar.avatar_tipo).send(avatar.avatar_imagen);

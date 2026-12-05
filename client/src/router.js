@@ -5,7 +5,6 @@ import * as catalogos from "./pages/catalogos.js";
 import * as usuarios from "./pages/usuarios.js";
 import * as perfil from "./pages/perfil.js";
 import * as dashboard from "./pages/dashboard.js";
-import * as demo from "./pages/demo.js";
 import * as reportes from "./pages/reportes.js";
 import * as nueva from "./pages/nueva.js";
 import * as articulos from "./pages/articulos.js";
@@ -47,7 +46,7 @@ function textoDelEnlace(config, usuario) {
 
 function enlacesDelMenu(rutaActual, usuario) {
   return Object.entries(RUTAS)
-    .filter(([, config]) => config.roles.includes(usuario.rol))
+    .filter(([ruta, config]) => config.roles.includes(usuario.rol) && !(usuario.demo && ruta === "/nueva"))
     .map(([ruta, config]) => {
       const activa = ruta === rutaActual;
       return `<li>
@@ -145,15 +144,13 @@ export async function enrutar() {
   cerrarMenuDelCelular();
   limpiarFondos();
 
-  if (rutaPedida === "/demo") {
-    usuarioEnPantalla = null;
-    demo.pintar(app, parametros);
-    return;
-  }
-
   if (!haySesion()) {
     usuarioEnPantalla = null;
     app.innerHTML = "";
+    if (rutaPedida === "/demo") {
+      await login.pintar(app, true);
+      return;
+    }
     if (rutaPedida !== "/login") {
       window.location.hash = "#/login";
       return;
@@ -170,7 +167,7 @@ export async function enrutar() {
   }
 
   const config = RUTAS[rutaPedida];
-  const permitida = config && config.roles.includes(usuario.rol);
+  const permitida = config && config.roles.includes(usuario.rol) && !(usuario.demo && rutaPedida === "/nueva");
   const ruta = permitida ? rutaPedida : rutaDeInicio(usuario);
   if (!permitida) history.replaceState(null, "", `#${ruta}`);
 
