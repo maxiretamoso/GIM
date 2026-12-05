@@ -60,7 +60,7 @@ function estructuraHtml(rutaActual, usuario) {
   return `<div class="app-con-menu">
     <aside class="lateral offcanvas-lg offcanvas-start" tabindex="-1" id="menu-lateral" aria-label="Menú principal">
       <div class="lateral-logo">
-        <img src="/logo-gim.png" alt="GIM, Gestión de Incidencias">
+        <img src="/gim-lateral.svg" alt="" width="61" height="36">
         <button type="button" class="btn-close btn-close-white d-lg-none" data-bs-dismiss="offcanvas" data-bs-target="#menu-lateral" aria-label="Cerrar el menú"></button>
       </div>
       <nav>
@@ -75,6 +75,7 @@ function estructuraHtml(rutaActual, usuario) {
     <div class="area-principal">
       <header class="barra-superior">
         <button type="button" class="boton-menu d-lg-none" data-bs-toggle="offcanvas" data-bs-target="#menu-lateral" aria-controls="menu-lateral" aria-label="Abrir el menú">☰</button>
+        <img class="marca-barra-movil d-lg-none" src="/gim-marca.svg" alt="" width="42" height="19">
         <h1 class="titulo-app">${TITULO}</h1>
         <div class="barra-derecha">
           ${botonTema()}

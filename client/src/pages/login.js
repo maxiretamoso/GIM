@@ -12,7 +12,7 @@ export async function pintar(zona) {
   contenedor.innerHTML = `
     <main class="pantalla-login">
       <section class="login-marca">
-        <img src="/gim-icono.png" alt="" width="112" height="112">
+        <img src="/gim-marca.svg" alt="" width="236" height="106">
         <h1>Gestión de Incidencias Municipales</h1>
       </section>
 

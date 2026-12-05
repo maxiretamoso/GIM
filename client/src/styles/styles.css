@@ -3,7 +3,10 @@
     --gim-acento-hover: #1d314f;
     --gim-acento-texto: #28466d;
     --gim-acento-suave: #e6edf7;
-    --gim-lateral: #263e63;
+    --gim-lateral: #302925;
+    --gim-marca-fondo: #f5f0e9;
+    --gim-marca-texto: #302925;
+    --gim-marfil: #fcf8f1;
     --gim-fondo: #eef2f7;
     --gim-tarjeta: #fbfcfe;
     --gim-borde: #d4deea;
@@ -35,7 +38,9 @@
 [data-bs-theme="dark"] {
     --gim-acento-texto: #bbd0f4;
     --gim-acento-suave: #283953;
-    --gim-lateral: #141f30;
+    --gim-lateral: #302925;
+    --gim-marca-fondo: #403631;
+    --gim-marca-texto: var(--gim-marfil);
     --gim-fondo: #192334;
     --gim-tarjeta: #222e42;
     --gim-borde: #3d4b63;
@@ -92,7 +97,7 @@ h3 {
 }
 
 [data-bs-theme="dark"] .lateral {
-    border-right: 3px solid var(--gim-acento);
+    border-right: 1px solid rgb(252 248 241 / 16%);
 }
 
 .lateral-logo {
@@ -100,11 +105,6 @@ h3 {
     align-items: flex-start;
     justify-content: space-between;
     margin-bottom: 24px;
-}
-
-.lateral-logo img {
-    width: 170px;
-    height: auto;
 }
 
 .lista-menu {
@@ -136,10 +136,6 @@ h3 {
     background-color: rgba(255, 255, 255, 0.2);
     color: #fff;
     font-weight: 600;
-}
-
-[data-bs-theme="dark"] .enlace-menu.activo {
-    background-color: var(--gim-acento);
 }
 
 .boton-salir {
@@ -180,6 +176,16 @@ h3 {
     font-size: 1.05rem;
     font-weight: 600;
     margin: 0;
+}
+
+.marca-barra-movil {
+    flex-shrink: 0;
+}
+
+@media (max-width: 375px) {
+    .barra-superior .marca-barra-movil {
+        display: none;
+    }
 }
 
 .barra-derecha {
@@ -401,8 +407,8 @@ h3 {
 
 .login-marca {
     flex: 0 0 42%;
-    background-color: var(--gim-lateral);
-    color: #fff;
+    background-color: var(--gim-marca-fondo);
+    color: var(--gim-marca-texto);
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -413,11 +419,11 @@ h3 {
 }
 
 [data-bs-theme="dark"] .login-marca {
-    border-right: 3px solid var(--gim-acento);
+    border-inline-end: 1px solid rgb(252 248 241 / 16%);
 }
 
 .login-marca img {
-    width: clamp(68px, 10vw, 104px);
+    width: clamp(126px, 12vw, 176px);
     height: auto;
 }
 
@@ -477,7 +483,12 @@ h3 {
     }
 
     .login-marca img {
-        width: 58px;
+        width: 96px;
+    }
+
+    [data-bs-theme="dark"] .login-marca {
+        border-inline-end: 0;
+        border-block-end: 1px solid rgb(252 248 241 / 16%);
     }
 
     .login-marca h1 {
