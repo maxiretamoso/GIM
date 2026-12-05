@@ -3,8 +3,6 @@ import { guardarSesion } from "../auth/session.js";
 import { rutaDeInicio } from "../auth/permisos.js";
 import { mensajeError } from "../ui/ui.js";
 import { botonTema, activarBotonTema } from "../ui/tema.js";
-import { esUsuarioDemo, iniciarSesionDemo } from "../auth/sesionDemo.js";
-import { credencialesDemo } from "./demo.js";
 
 let contenedor = null;
 
@@ -38,10 +36,7 @@ export async function pintar(zona) {
 
           <button class="btn btn-gim w-100" type="submit" id="boton-ingresar">Ingresar</button>
           <div class="zona-error"></div>
-          <details class="acceso-demo">
-            <summary>Cuentas para probar la demo</summary>
-            ${credencialesDemo()}
-          </details>
+          <div class="acceso-demo"><a href="#/demo">Ver la demo de solo lectura</a></div>
         </form>
       </section>
     </main>`;
@@ -73,15 +68,6 @@ async function manejarEnvio(evento) {
   }
 
   const usuario = campoUsuario.value.trim();
-  if (esUsuarioDemo(usuario.toLowerCase())) {
-    if (iniciarSesionDemo(usuario.toLowerCase(), campoContrasenia.value)) {
-      window.location.hash = "#/demo";
-    } else {
-      zona.innerHTML = mensajeError("La contraseña de la cuenta demo es incorrecta.");
-    }
-    return;
-  }
-
   zona.innerHTML = "";
   boton.disabled = true;
   boton.textContent = "Ingresando...";

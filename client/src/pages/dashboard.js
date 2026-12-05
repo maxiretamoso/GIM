@@ -29,7 +29,7 @@ function porcentaje(parte, total) {
 }
 
 // Torta hecha con círculos SVG: cada estado es un trazo cuyo largo es su porcentaje.
-function graficoPorEstado(resumen) {
+export function graficoPorEstado(resumen, rutaIncidencias = "#/") {
   let acumulado = 0;
   const tramos = resumen.porEstado
     .filter((f) => f.total > 0)
@@ -45,7 +45,7 @@ function graficoPorEstado(resumen) {
   const referencias = resumen.porEstado
     .map(
       (f) => `<li>
-        <button type="button" class="referencia-enlace" data-enlace="#/?estado=${f.id_estado}">
+        <button type="button" class="referencia-enlace" data-enlace="${rutaIncidencias}?estado=${f.id_estado}">
           <span class="punto" style="background: ${COLOR_ESTADO[f.id_estado]}"></span>
           ${NOMBRE_EN_PLURAL[f.id_estado] ?? esc(f.estado)} <strong>${f.total}</strong>
           <span class="porcentaje">${porcentaje(f.total, resumen.total)}%</span>
@@ -62,7 +62,7 @@ function graficoPorEstado(resumen) {
     <svg viewBox="0 0 42 42" role="group" aria-label="Incidencias por estado. ${esc(descripcion)}">
       <circle cx="21" cy="21" r="${RADIO_TORTA}" fill="none" stroke="var(--gim-borde)" stroke-width="6"></circle>
       ${tramos}
-      <g role="button" tabindex="0" data-enlace="#/" class="torta-enlace" aria-label="Ver todas las incidencias">
+      <g role="button" tabindex="0" data-enlace="${rutaIncidencias}" class="torta-enlace" aria-label="Ver todas las incidencias">
         <circle cx="21" cy="21" r="11" class="torta-fondo-centro"></circle>
         <text x="21" y="23.5" text-anchor="middle" class="torta-centro">${resumen.total}</text>
       </g>

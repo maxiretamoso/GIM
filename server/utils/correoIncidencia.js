@@ -6,8 +6,8 @@ const LOGO = path.join(import.meta.dirname, "..", "assets", "logo-gim.png");
 const CID_LOGO = "logo-gim";
 
 const CIERRES = {
-  finalizada: { verbo: "fue resuelta", etiqueta: "Resuelta", fondo: "#eee7f1", texto: "#60496c" },
-  cancelada: { verbo: "fue cancelada", etiqueta: "Cancelada", fondo: "#f7e8ed", texto: "#80374e" },
+  finalizada: { verbo: "fue resuelta", etiqueta: "Resuelta", fondo: "#e2f4e8", texto: "#175736" },
+  cancelada: { verbo: "fue cancelada", etiqueta: "Cancelada", fondo: "#fce8e7", texto: "#812929" },
 };
 
 const formatoFecha = new Intl.DateTimeFormat("es-AR", {

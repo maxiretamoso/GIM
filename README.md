@@ -8,15 +8,7 @@ Aplicación web para que el área de Sistemas de un municipio registre, asigne, 
 
 ## Demo pública
 
-La página de ingreso muestra las credenciales de prueba en **Cuentas para probar la demo**. También podés abrir la demo directamente y elegir un rol. [Probar GIM](https://gestion-incidencias-municipales.vercel.app/#/demo)
-
-| Cuenta de demostración | Qué permite probar |
-|---|---|
-| Municipal | Registrar una incidencia propia, editarla o cancelarla. |
-| Sistemas | Registrar una incidencia propia, editarla y pasarla a En proceso o Resuelta. |
-| Dirección | Ver el resumen por estado y registrar o editar incidencias propias. |
-
-Los tres roles pueden filtrar y consultar los ejemplos y su historial. El permiso de edición se limita a las incidencias creadas con el mismo rol en esa pestaña. La demo guarda sus cambios en `sessionStorage` y funciona sin conectarse a la API privada. La administración de usuarios y catálogos requiere un acceso privado.
+La demo usa una clave de visita que se muestra en la pantalla de ingreso. Permite recorrer el panel, las incidencias, los catálogos, los perfiles de usuario y los reportes en modo de solo lectura. Las incidencias son ejemplos y los perfiles muestran el nombre y el rol. La gestión y las modificaciones requieren las credenciales privadas de las cuentas originales. [Ver la demo](https://gestion-incidencias-municipales.vercel.app/#/demo)
 
 ## Funcionalidades
 
@@ -104,7 +96,6 @@ client/
     router.js         navegación y menú según el rol
     auth/
       session.js      token y datos del usuario en localStorage
-      sesionDemo.js   cuentas públicas y pruebas aisladas en sessionStorage
       permisos.js     permisos de la interfaz
     ui/
       ui.js           helpers de presentación
