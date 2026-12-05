@@ -229,6 +229,32 @@ h3 {
     gap: 14px;
 }
 
+.indicador-demo {
+    padding: 4px 9px;
+    border: 1px solid var(--gim-borde);
+    border-radius: 6px;
+    background-color: var(--gim-acento-suave);
+    color: var(--gim-acento-texto);
+    font-size: .75rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+@media (max-width: 480px) {
+    .barra-superior-demo {
+        flex-wrap: wrap;
+    }
+
+    .barra-superior-demo .titulo-app {
+        flex: 1;
+    }
+
+    .barra-superior-demo .barra-derecha {
+        width: 100%;
+        justify-content: flex-end;
+    }
+}
+
 .interruptor-tema {
     position: relative;
     width: 64px;
@@ -538,7 +564,6 @@ h3 {
 .acceso-demo summary { cursor: pointer; color: var(--gim-acento-texto); font-weight: 600; }
 .demo-clave { margin: 10px 0; font-size: .875rem; }
 .demo-limites { margin: 10px 0; color: var(--gim-texto-suave); font-size: .875rem; }
-.demo-aviso { margin: -8px 0 16px; padding: 8px 12px; border-inline-start: 3px solid var(--gim-foco); background: var(--gim-acento-suave); font-size: .875rem; }
 .demo-cuentas { list-style: none; margin: 0; padding: 0; }
 .demo-cuentas li {
     display: grid;

@@ -73,11 +73,12 @@ function estructuraHtml(rutaActual, usuario) {
     </aside>
 
     <div class="area-principal">
-      <header class="barra-superior">
+      <header class="barra-superior${usuario.demo ? " barra-superior-demo" : ""}">
         <button type="button" class="boton-menu d-lg-none" data-bs-toggle="offcanvas" data-bs-target="#menu-lateral" aria-controls="menu-lateral" aria-label="Abrir el menú">☰</button>
         <img class="marca-barra-movil d-lg-none" src="/gim-marca.svg" alt="" width="42" height="19">
         <h1 class="titulo-app">${TITULO}</h1>
         <div class="barra-derecha">
+          ${usuario.demo ? '<span class="indicador-demo">Modo demo</span>' : ""}
           ${botonTema()}
           <button type="button" class="enlace-usuario" data-ruta="#/perfil">
             ${avatarHtml(usuario, "avatar-barra")}
@@ -85,7 +86,6 @@ function estructuraHtml(rutaActual, usuario) {
           </button>
         </div>
       </header>
-      ${usuario.demo ? '<p class="demo-aviso">Modo demo · Consulta por rol y cambio de foto de perfil.</p>' : ""}
       <main id="contenido-principal"></main>
     </div>
   </div>`;
