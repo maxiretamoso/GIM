@@ -55,11 +55,12 @@ const ESTADOS_POR_ROL = {
 };
 
 export function credencialesDemo() {
-  return `<p class="demo-clave">Contraseña para todas las cuentas <code>${CLAVE_DEMO}</code></p>
+  return `<p class="demo-clave"><span>Clave para los tres roles</span><code>${CLAVE_DEMO}</code></p>
     <ul class="demo-cuentas">
       ${CUENTAS_DEMO.map((cuenta) => `<li>
         <span><strong>${cuenta.nombre}</strong> <code>${cuenta.usuario}</code></span>
-        <a href="#/demo?rol=${cuenta.id}">Entrar como ${cuenta.nombre.toLowerCase()}</a>
+        <a class="btn btn-outline-secondary btn-sm demo-entrar" href="#/demo?rol=${cuenta.id}"
+           aria-label="Entrar como ${cuenta.nombre.toLowerCase()}">Entrar</a>
       </li>`).join("")}
     </ul>`;
 }

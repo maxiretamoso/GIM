@@ -535,10 +535,36 @@ h3 {
     padding-top: 14px;
 }
 
-.acceso-demo summary {
+.acceso-demo > summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 32px;
+    gap: 12px;
+    list-style: none;
     color: var(--gim-acento-texto);
+    font-size: 0.9375rem;
     font-weight: 600;
     cursor: pointer;
+}
+
+.acceso-demo > summary::-webkit-details-marker {
+    display: none;
+}
+
+.acceso-demo > summary::after {
+    content: "";
+    width: 8px;
+    height: 8px;
+    flex: 0 0 auto;
+    margin-right: 4px;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate(45deg) translateY(-2px);
+}
+
+.acceso-demo[open] > summary::after {
+    transform: rotate(225deg) translateY(-2px);
 }
 
 .demo-publica {
@@ -591,13 +617,23 @@ h3 {
 }
 
 .demo-cuentas li {
-    display: flex;
-    justify-content: space-between;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
-    flex-wrap: wrap;
-    column-gap: 16px;
+    min-height: 62px;
+    column-gap: 10px;
     padding: 10px 0;
     border-top: 1px solid var(--gim-borde);
+}
+
+.demo-entrar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 68px;
+    min-height: 38px;
+    font-weight: 600;
+    text-decoration: none;
 }
 
 .demo-cuentas code, .demo-clave code {
@@ -609,8 +645,20 @@ h3 {
     display: block;
 }
 
+.demo-clave {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px 12px;
+    flex-wrap: wrap;
+    padding: 8px 10px;
+    border-radius: 6px;
+    background: var(--gim-fondo);
+    font-size: 0.875rem;
+}
+
 .acceso-demo .demo-clave {
-    margin-block: 8px;
+    margin-block: 8px 12px;
 }
 
 .acceso-demo .demo-cuentas {
