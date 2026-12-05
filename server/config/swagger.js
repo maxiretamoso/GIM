@@ -33,6 +33,10 @@ const definicion = {
           avatar: { type: "string" },
           rol: { type: "integer", enum: [1, 2, 3] },
           activo: { type: "integer", enum: [0, 1] },
+          protegida: {
+            type: "boolean",
+            description: "En el listado administrativo, indica que el usuario y el rol están protegidos y la cuenta permanece activa.",
+          },
         },
       },
       Articulo: {
