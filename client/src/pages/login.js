@@ -12,7 +12,7 @@ export async function pintar(zona) {
   contenedor.innerHTML = `
     <main class="pantalla-login">
       <section class="login-marca">
-        <img src="/logo-muni.png" alt="Municipalidad de Concordia">
+        <img src="/gim-icono.png" alt="" width="112" height="112">
         <h1>Gestión de Incidencias Municipales</h1>
       </section>
 
@@ -27,7 +27,10 @@ export async function pintar(zona) {
           </div>
 
           <div class="mb-3">
-            <label class="form-label" for="contrasenia">Contraseña</label>
+            <div class="login-etiqueta-contrasenia">
+              <label class="form-label" for="contrasenia">Contraseña</label>
+              <button type="button" class="mostrar-contrasenia" aria-label="Mostrar u ocultar contraseña" aria-controls="contrasenia" aria-pressed="false">Mostrar</button>
+            </div>
             <input class="form-control" type="password" id="contrasenia" name="contrasenia" placeholder="Contraseña" autocomplete="current-password">
           </div>
 
@@ -38,6 +41,14 @@ export async function pintar(zona) {
     </main>`;
 
   activarBotonTema(contenedor);
+  const campoContrasenia = contenedor.querySelector("#contrasenia");
+  const verContrasenia = contenedor.querySelector(".mostrar-contrasenia");
+  verContrasenia.addEventListener("click", () => {
+    const visible = campoContrasenia.type === "password";
+    campoContrasenia.type = visible ? "text" : "password";
+    verContrasenia.setAttribute("aria-pressed", String(visible));
+    verContrasenia.textContent = visible ? "Ocultar" : "Mostrar";
+  });
   contenedor.querySelector("form").addEventListener("submit", manejarEnvio);
   contenedor.querySelector("#usuario").focus();
 }
@@ -57,18 +68,15 @@ async function manejarEnvio(evento) {
 
   zona.innerHTML = "";
   boton.disabled = true;
-  boton.innerHTML = `<span class="spinner-border spinner-border-sm" aria-hidden="true"></span> Ingresando...`;
+  boton.textContent = "Ingresando...";
 
   try {
     const datos = await api.post("/auth/login", {
-      usuario: campoUsuario.value,
+      usuario: campoUsuario.value.trim(),
       contrasenia: campoContrasenia.value,
     });
     guardarSesion(datos);
-    contenedor.querySelector(".pantalla-login").classList.add("saliendo");
-    setTimeout(() => {
-      window.location.hash = `#${rutaDeInicio(datos.usuario)}`;
-    }, 350);
+    window.location.hash = `#${rutaDeInicio(datos.usuario)}`;
   } catch (e) {
     zona.innerHTML = mensajeError(e.message);
     boton.disabled = false;

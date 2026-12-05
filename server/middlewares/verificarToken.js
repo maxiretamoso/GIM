@@ -10,7 +10,7 @@ async function verificarToken(req, res, next) {
 
   let datosDelToken;
   try {
-    datosDelToken = jwt.verify(token, process.env.JWT_SECRET);
+    datosDelToken = jwt.verify(token, process.env.JWT_SECRET, { algorithms: ["HS256"] });
   } catch {
     return res.status(401).json({ error: "Token inválido o expirado" });
   }

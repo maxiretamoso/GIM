@@ -12,7 +12,7 @@ function enCastellano(error) {
 function responderSiHayErroresDeValidacion(req, res) {
   const errores = validationResult(req);
   if (!errores.isEmpty()) {
-    res.status(400).json({ errors: errores.array().map(enCastellano) });
+    res.status(400).json({ errors: errores.array().map(({ value, ...error }) => enCastellano(error)) });
     return true;
   }
   return false;

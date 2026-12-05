@@ -1,7 +1,9 @@
 import { PREFIJO_API } from "../../shared/constantes.js";
 import { cerrarSesion } from "./auth/session.js";
 
-export const URL_SERVIDOR = "http://localhost:3000";
+export const URL_SERVIDOR = import.meta.env.DEV
+  ? "http://localhost:3000"
+  : window.location.origin;
 const URL_BASE = `${URL_SERVIDOR}${PREFIJO_API}`;
 
 async function leerError(respuesta) {

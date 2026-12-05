@@ -186,7 +186,7 @@ function cargaDeEmpleados(resumen) {
 }
 
 export async function pintar(zona) {
-  zona.innerHTML = cargando("Cargando estadísticas...");
+  zona.innerHTML = cargando("Cargando estadísticas...", "panel");
 
   let resumen;
   try {

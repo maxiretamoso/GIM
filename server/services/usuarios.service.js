@@ -121,13 +121,17 @@ async function desactivarUsuario(id, solicitante) {
   return usuariosDatos.desactivar(id);
 }
 
-async function actualizarAvatar(id, nombreArchivo, solicitante) {
+async function actualizarAvatar(id, avatar, solicitante) {
   if (!esDirector(solicitante) && !esElMismo(id, solicitante)) {
     throw crearError(403, "Solo podés cambiar tu propio avatar");
   }
-  const usuario = await usuariosDatos.actualizarAvatar(id, nombreArchivo);
+  const usuario = await usuariosDatos.actualizarAvatar(id, avatar);
   if (!usuario) throw crearError(404, "Usuario no encontrado");
   return usuario;
+}
+
+function buscarAvatar(nombre) {
+  return usuariosDatos.buscarAvatar(nombre);
 }
 
 export {
@@ -138,4 +142,5 @@ export {
   actualizarUsuario,
   desactivarUsuario,
   actualizarAvatar,
+  buscarAvatar,
 };

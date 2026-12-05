@@ -2,16 +2,16 @@ import path from "path";
 import PDFDocument from "pdfkit";
 import { ESTADOS, PRIORIDADES, ZONA_HORARIA } from "../../shared/constantes.js";
 
-const LOGO = path.join(import.meta.dirname, "..", "assets", "logo-muni.png");
+const LOGO = path.join(import.meta.dirname, "..", "assets", "logo-gim.png");
 
 const COLOR = {
-  verde: "#5e8c3a",
-  verdeOscuro: "#3d6326",
-  verdeSuave: "#e8efe1",
-  texto: "#26261f",
-  textoSuave: "#6b6f63",
-  borde: "#d6d7cc",
-  fila: "#f6f6f0",
+  acento: "#263856",
+  acentoOscuro: "#243450",
+  acentoSuave: "#e9eef6",
+  texto: "#1c283c",
+  textoSuave: "#596579",
+  borde: "#d9e1eb",
+  fila: "#f5f7fa",
 };
 
 // En el detalle van las siglas para dejarle lugar al artículo y al pedido; el resumen las explica.
@@ -48,7 +48,7 @@ function anchoUtil(doc) {
 
 function encabezado(doc, subtitulo) {
   const ancho = doc.page.width;
-  doc.rect(0, 0, ancho, 96).fill(COLOR.verde);
+  doc.rect(0, 0, ancho, 96).fill(COLOR.acento);
   doc.image(LOGO, MARGEN, 26, { height: 44 });
 
   doc.fillColor("#ffffff").font("Helvetica-Bold").fontSize(20)
@@ -60,11 +60,11 @@ function encabezado(doc, subtitulo) {
   doc.y = 96;
 }
 
-// Título de sección en verde con una línea fina debajo. "espacioAntes" separa del bloque anterior.
+// Título de sección en azul con una línea fina debajo. "espacioAntes" separa del bloque anterior.
 function titulo(doc, texto, { x = MARGEN, ancho = anchoUtil(doc), tamanio = 13, espacioAntes = 30 } = {}) {
   asegurarEspacio(doc, espacioAntes + 90);
   const y = doc.y + espacioAntes;
-  doc.fillColor(COLOR.verdeOscuro).font("Helvetica-Bold").fontSize(tamanio).text(texto, x, y, { width: ancho });
+  doc.fillColor(COLOR.acentoOscuro).font("Helvetica-Bold").fontSize(tamanio).text(texto, x, y, { width: ancho });
   const linea = y + tamanio + 6;
   doc.moveTo(x, linea).lineTo(x + ancho, linea).lineWidth(0.75).stroke(COLOR.borde);
   doc.y = linea + 10;
@@ -96,17 +96,17 @@ function textoDeCelda(doc, texto, x, y, ancho, alinear) {
   });
 }
 
-// Tabla con encabezado verde, filas alternadas y bordes en cada celda; si no entra, sigue en
+// Tabla con encabezado azul, filas alternadas y bordes en cada celda; si no entra, sigue en
 // otra página repitiendo el encabezado.
 function tabla(doc, columnas, filas, { x: xTabla = MARGEN, ancho: anchoTotal = anchoUtil(doc) } = {}) {
   const anchos = columnas.map((c) => c.ancho * anchoTotal);
 
   const dibujarEncabezado = () => {
     const y = doc.y;
-    doc.rect(xTabla, y, anchoTotal, ALTO_FILA).fill(COLOR.verdeSuave);
+    doc.rect(xTabla, y, anchoTotal, ALTO_FILA).fill(COLOR.acentoSuave);
     bordesDeFila(doc, xTabla, y, anchos);
     let x = xTabla;
-    doc.fillColor(COLOR.verdeOscuro).font("Helvetica-Bold").fontSize(9);
+    doc.fillColor(COLOR.acentoOscuro).font("Helvetica-Bold").fontSize(9);
     columnas.forEach((c, i) => {
       textoDeCelda(doc, c.titulo, x, y, anchos[i], c.alinear);
       x += anchos[i];

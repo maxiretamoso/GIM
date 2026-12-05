@@ -60,7 +60,7 @@ function estructuraHtml(rutaActual, usuario) {
   return `<div class="app-con-menu">
     <aside class="lateral offcanvas-lg offcanvas-start" tabindex="-1" id="menu-lateral" aria-label="Menú principal">
       <div class="lateral-logo">
-        <img src="/logo-muni.png" alt="Municipalidad de Concordia">
+        <img src="/logo-gim.png" alt="GIM, Gestión de Incidencias">
         <button type="button" class="btn-close btn-close-white d-lg-none" data-bs-dismiss="offcanvas" data-bs-target="#menu-lateral" aria-label="Cerrar el menú"></button>
       </div>
       <nav>

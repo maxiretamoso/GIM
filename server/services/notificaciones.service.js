@@ -15,6 +15,10 @@ function crearTransporte() {
     host: process.env.MAIL_HOST,
     port,
     secure: port === 465,
+    requireTLS: process.env.NODE_ENV === "production" && port !== 465,
+    connectionTimeout: 8000,
+    greetingTimeout: 8000,
+    socketTimeout: 10000,
     auth: { user: process.env.MAIL_USER, pass: process.env.MAIL_PASS },
   });
 }

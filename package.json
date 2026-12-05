@@ -1,0 +1,10 @@
+{
+  "name": "gestion-incidencias-municipales",
+  "private": true,
+  "type": "module",
+  "engines": { "node": "24.x" },
+  "workspaces": ["client", "server"],
+  "scripts": {
+    "build": "npm run build --workspace client -- --outDir ../public --emptyOutDir && node preparar-publicacion.js"
+  }
+}

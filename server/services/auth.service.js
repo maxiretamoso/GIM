@@ -34,7 +34,7 @@ function firmarToken(usuario) {
   return jwt.sign(
     { id_usuario: usuario.id_usuario, rol: usuario.rol },
     process.env.JWT_SECRET,
-    { expiresIn: HORAS_DE_SESION },
+    { expiresIn: HORAS_DE_SESION, subject: usuario.usuario },
   );
 }
 
@@ -81,7 +81,7 @@ async function cambiarContrasenia(idUsuario, actual, nueva) {
 // El token puede seguir vigente después de una baja o de un cambio de rol o de área: se usa el estado actual.
 async function validarSesion(datosDelToken) {
   const usuario = await usuariosDatos.buscarPorId(datosDelToken.id_usuario);
-  if (!usuario || usuario.activo !== 1) {
+  if (!usuario || usuario.activo !== 1 || usuario.usuario !== datosDelToken.sub) {
     throw crearError(401, "Tu sesión ya no es válida. Iniciá sesión de nuevo.");
   }
   return {

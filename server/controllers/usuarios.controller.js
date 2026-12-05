@@ -1,24 +1,7 @@
 import { PREFIJO_API } from "../../shared/constantes.js";
-import fs from "fs";
-import path from "path";
 import * as usuariosService from "../services/usuarios.service.js";
-import { uploadDir } from "../utils/avatarUpload.js";
 import { responderSiHayErroresDeValidacion } from "../utils/validarSolicitud.js";
-import { archivoDelPredefinido, esPredefinido } from "../config/avatares.js";
-
-function borrarArchivo(ruta) {
-  try {
-    if (ruta && fs.existsSync(ruta)) fs.unlinkSync(ruta);
-  } catch {
-    // la limpieza no debe hacer fallar el pedido
-  }
-}
-
-// basename() evita que un "../" guardado en la base salga de la carpeta.
-function borrarAvatarAnterior(nombreArchivo) {
-  if (!nombreArchivo || esPredefinido(nombreArchivo)) return;
-  borrarArchivo(path.join(uploadDir, path.basename(nombreArchivo)));
-}
+import { archivoDelPredefinido } from "../config/avatares.js";
 
 async function listar(req, res) {
   if (responderSiHayErroresDeValidacion(req, res)) return;
@@ -52,30 +35,23 @@ async function eliminar(req, res) {
   res.status(204).end();
 }
 
-async function subirAvatar(req, res, next) {
-  if (responderSiHayErroresDeValidacion(req, res)) {
-    borrarArchivo(req.file?.path);
-    return;
+async function subirAvatar(req, res) {
+  if (responderSiHayErroresDeValidacion(req, res)) return;
+  const predefinido = req.body?.predefinido;
+  if (!req.avatarSubido && !predefinido) {
+    return res.status(400).json({ error: "Mandá una imagen en el campo 'avatar' o un avatar en 'predefinido'" });
   }
-  try {
-    const predefinido = req.body?.predefinido;
-    if (!req.file && !predefinido) {
-      return res
-        .status(400)
-        .json({ error: "Mandá una imagen en el campo 'avatar' o un avatar en 'predefinido'" });
-    }
-
-    const nuevo = req.file ? req.file.filename : archivoDelPredefinido(predefinido);
-    const anterior = await usuariosService.obtenerUsuarioPorId(req.params.id, req.usuario);
-    const usuario = await usuariosService.actualizarAvatar(req.params.id, nuevo, req.usuario);
-
-    if (anterior.avatar !== nuevo) borrarAvatarAnterior(anterior.avatar);
-
-    res.json(usuario);
-  } catch (error) {
-    if (req.file) borrarArchivo(req.file.path);
-    next(error);
-  }
+  const avatar = req.avatarSubido ?? { nombre: archivoDelPredefinido(predefinido) };
+  res.json(await usuariosService.actualizarAvatar(req.params.id, avatar, req.usuario));
 }
 
-export { listar, obtenerPorId, crear, actualizar, eliminar, subirAvatar };
+async function mostrarAvatarSubido(req, res, next) {
+  const { archivo } = req.params;
+  if (!/^avatar-[a-f0-9-]{36}\.(?:jpg|png|webp)$/.test(archivo)) return next();
+  const avatar = await usuariosService.buscarAvatar(archivo);
+  if (!avatar) return next();
+  res.set("Cache-Control", "private, no-store");
+  res.type(avatar.avatar_tipo).send(avatar.avatar_imagen);
+}
+
+export { listar, obtenerPorId, crear, actualizar, eliminar, subirAvatar, mostrarAvatarSubido };

@@ -40,7 +40,7 @@ Aplicación web para que el área de Sistemas de un municipio registre, asigne, 
 | Autenticación | JSON Web Token + bcryptjs |
 | Validación | express-validator |
 | Registro de solicitudes | Morgan |
-| Carga de archivos | Multer |
+| Carga de archivos | FormData de Node.js y PostgreSQL para avatares |
 | Documentación | Swagger (swagger-jsdoc + swagger-ui-express) |
 | Reportes PDF | pdfkit |
 | Correo | nodemailer |
@@ -57,16 +57,16 @@ Los valores salen de la tabla `usuarios` del script de la cátedra:
 | 2 | Empleado del área de Sistemas |
 | 3 | Empleado Municipal |
 
-## Usuarios de prueba
+## Usuarios de prueba locales
 
-Son los que trae `database/incidencias_db.sql`. La contraseña es la parte del correo anterior a la @.
+La copia local usa las cuentas del material de la cátedra. La demo alojada conserva los mismos perfiles y usa accesos privados.
 
-| Usuario | Contraseña | Nombre | Rol | Área |
-|---|---|---|---|---|
-| `pamalm@correo.com` | `pamalm` | Pamela Almeida | Director | Sistemas |
-| `carper@correo.com` | `carper` | Carlos Perez | Empleado de Sistemas | Sistemas |
-| `cargom@correo.com` | `cargom` | Carmen Gomez | Empleado de Sistemas | Sistemas |
-| `estren@correo.com` | `estren` | Esteban Reniero | Empleado Municipal | Legales |
+| Nombre | Rol | Área |
+|---|---|---|
+| Pamela Almeida | Director | Sistemas |
+| Carlos Pérez | Empleado de Sistemas | Sistemas |
+| Carmen Gómez | Empleado de Sistemas | Sistemas |
+| Esteban Reniero | Empleado Municipal | Legales |
 
 ## Estructura
 
@@ -141,7 +141,11 @@ database/
 
 **Contraseñas.** Los usuarios que trae el script de la cátedra tienen la contraseña en SHA-256, así que el login acepta ese formato. Toda contraseña que se cree o se cambie desde la aplicación se guarda con bcrypt. La contraseña solo se cambia desde `PATCH /auth/contrasenia`, que exige la actual; editar un usuario no la modifica.
 
-**Avatares.** Cada usuario puede elegir uno de los avatares predefinidos (SVG con una animación suave hecha con CSS) o subir una foto propia con Multer. Al cambiar de avatar se borra la foto subida anterior, pero nunca un predefinido.
+**Avatares.** Cada usuario puede elegir uno de los avatares predefinidos (SVG con una animación suave hecha con CSS) o subir una foto de hasta 2 MB en JPG, PNG o WebP. La imagen se valida en la API y se guarda en PostgreSQL. Seleccionar otro avatar reemplaza la imagen guardada.
+
+Para habilitar la carga en una base local, aplicá `database/avatares-persistentes.sql` después de `database/incidencias_db.sql`. Si la base local ya existe, aplicá solo el script de avatares.
+
+Para ver los cuatro estados en una copia de la base de la cátedra, aplicá también `database/demo-catedra.sql`. El script usa las cuentas existentes, libera las incidencias pendientes que llegaron asignadas y agrega ejemplos con historial.
 
 **Cliente de una sola página.** El cliente es HTML, CSS, JavaScript y Bootstrap, sin framework. La navegación la resuelve `router.js` leyendo el `hash` de la URL y montando la pantalla correspondiente, así el menú, la barra superior y el manejo de sesión viven en un solo lugar. Cada pantalla es un módulo independiente en `src/pages/`.
 

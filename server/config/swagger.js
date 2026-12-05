@@ -1,3 +1,4 @@
+import { existsSync, readFileSync } from "node:fs";
 import swaggerJsdoc from "swagger-jsdoc";
 
 import { PREFIJO_API, FILTROS_DE_REPORTE } from "../../shared/constantes.js";
@@ -11,7 +12,7 @@ const definicion = {
       "Trabajo Final Integrador — Programación IV. " +
       "Roles: 1 Director del área de Sistemas, 2 Empleado del área de Sistemas, 3 Empleado Municipal.",
   },
-  servers: [{ url: `http://localhost:${process.env.PORT || 3000}${PREFIJO_API}` }],
+  servers: [{ url: PREFIJO_API }],
   components: {
     securitySchemes: {
       bearerAuth: { type: "http", scheme: "bearer", bearerFormat: "JWT" },
@@ -108,7 +109,10 @@ const definicion = {
   security: [{ bearerAuth: [] }],
 };
 
-const especificacion = swaggerJsdoc({
+const archivoOpenApi = new URL("./openapi.json", import.meta.url);
+const especificacion = process.env.VERCEL && existsSync(archivoOpenApi)
+  ? JSON.parse(readFileSync(archivoOpenApi, "utf8"))
+  : swaggerJsdoc({
   definition: definicion,
   failOnErrors: true,
   apis: [`${import.meta.dirname.replaceAll("\\", "/")}/../routes/*.js`],

@@ -7,8 +7,11 @@ const pool = new Pool({
   user: process.env.DB_USER,
   password: process.env.DB_PASSWORD,
   database: process.env.DB_NAME,
-  ssl: process.env.DB_SSL === "true" ? { rejectUnauthorized: false } : false,
-  max: 10,
+  ssl: process.env.DB_SSL === "true"
+    ? { ca: process.env.DB_SSL_CA?.replaceAll("\\n", "\n"), rejectUnauthorized: true }
+    : false,
+  options: process.env.DB_SCHEMA ? `-c search_path=${process.env.DB_SCHEMA}` : undefined,
+  max: process.env.VERCEL ? 2 : 10,
   idleTimeoutMillis: 30000,
   connectionTimeoutMillis: 5000,
 });
