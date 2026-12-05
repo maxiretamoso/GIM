@@ -1,5 +1,6 @@
 node_modules/
 .env
+/Accesos_privados_demo_GIM.txt
 .vscode/
 dist/
 /public/

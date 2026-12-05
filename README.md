@@ -6,6 +6,18 @@ Trabajo Final Integrador — Programación IV · UNER · Facultad de Ciencias de
 
 Aplicación web para que el área de Sistemas de un municipio registre, asigne, resuelva y reporte incidencias sobre artículos. Un empleado municipal informa un problema, el Director lo asigna a un responsable de Sistemas, y éste lo finaliza describiendo la solución. Cada cambio de estado queda registrado en un historial y, al finalizar o cancelar una incidencia, se envía un correo de aviso.
 
+## Demo pública
+
+La página de ingreso muestra las credenciales de prueba en **Cuentas para probar la demo**. También podés abrir la demo directamente y elegir un rol. [Probar GIM](https://gestion-incidencias-municipales.vercel.app/#/demo)
+
+| Cuenta de demostración | Qué permite probar |
+|---|---|
+| Municipal | Registrar una incidencia propia, editarla o cancelarla. |
+| Sistemas | Registrar una incidencia propia, editarla y pasarla a En proceso o Resuelta. |
+| Dirección | Ver el resumen por estado y registrar o editar incidencias propias. |
+
+Los tres roles pueden filtrar y consultar los ejemplos y su historial. El permiso de edición se limita a las incidencias creadas con el mismo rol en esa pestaña. La demo guarda sus cambios en `sessionStorage` y funciona sin conectarse a la API privada. La administración de usuarios y catálogos requiere un acceso privado.
+
 ## Funcionalidades
 
 **Todos los roles**
@@ -29,7 +41,7 @@ Aplicación web para que el área de Sistemas de un municipio registre, asigne, 
 - Reporte de incidencias en PDF, completo o filtrado por pendientes, en proceso, resueltas o canceladas. En el detalle la prioridad y el estado van abreviados (A/M/B, P/EP/R/C) y el resumen explica cada sigla.
 - Asignar (o reasignar) incidencias a empleados de Sistemas y cancelar las pendientes.
 - Filtro extra en la lista: "Sin asignar".
-- Administración de usuarios, áreas, categorías y artículos mediante bajas lógicas. En Usuarios, «+ Nuevo usuario» abre el alta y «Editar» despliega el formulario debajo de la fila. La cuenta del Director conectado figura como «Tu cuenta» y no ofrece edición ni baja desde esa pantalla.
+- Administración de usuarios, áreas, categorías y artículos mediante bajas lógicas. En Usuarios, «+ Nuevo usuario» abre el alta y «Editar» despliega el formulario debajo de la fila. Las cuentas originales conservan su usuario, su rol y su estado activo.
 
 ## Stack
 
@@ -57,9 +69,9 @@ Los valores salen de la tabla `usuarios` del script de la cátedra:
 | 2 | Empleado del área de Sistemas |
 | 3 | Empleado Municipal |
 
-## Usuarios de prueba locales
+## Acceso privado
 
-La copia local usa las cuentas del material de la cátedra. La demo alojada conserva los mismos perfiles y usa accesos privados.
+La copia local usa las credenciales de la cátedra. Los cuatro perfiles administrativos y operativos de la web publicada usan claves independientes. En la copia local entregada, esas claves se guardan en `Accesos_privados_demo_GIM.txt`, en la carpeta raíz del proyecto. Git ignora ese archivo.
 
 | Nombre | Rol | Área |
 |---|---|---|
@@ -85,13 +97,14 @@ server/
   publico/avatares/   fotos subidas por los usuarios y avatares predefinidos
 client/
   index.html
-  public/             logo de la Municipalidad
+  public/             marca de GIM, favicon y preferencias de tema
   src/
     main.js           arranque, navegación y tooltip para pedidos truncados
     api.js            cliente HTTP contra la API
     router.js         navegación y menú según el rol
     auth/
       session.js      token y datos del usuario en localStorage
+      sesionDemo.js   cuentas públicas y pruebas aisladas en sessionStorage
       permisos.js     permisos de la interfaz
     ui/
       ui.js           helpers de presentación
@@ -121,7 +134,7 @@ database/
 
 **Estados de solo lectura.** Los cuatro estados (Pendiente, En Proceso, Resuelta, Cancelada) se consultan pero no se crean, editan ni eliminan: todo el flujo de una incidencia depende de ellos.
 
-**Protecciones en usuarios.** Nadie puede cambiarse su propio rol ni darse de baja a sí mismo, y un empleado de Sistemas con incidencias sin resolver asignadas no puede ser dado de baja ni cambiar de rol hasta que se reasignen. El Director y los empleados de Sistemas pertenecen al área Sistemas: el formulario la fija al elegir esos roles y el servidor rechaza otra. El área indica dónde trabaja cada usuario; lo que puede hacer lo define el rol.
+**Protecciones en usuarios.** El servidor protege el identificador de ingreso, el rol y la baja de las cuentas originales de la cátedra. Para las demás cuentas se conserva la validación de la baja propia y de las incidencias abiertas asignadas. El área indica dónde trabaja cada usuario y el rol define sus permisos.
 
 **Cambios concurrentes de estado.** Asignar, finalizar y cancelar verifican el estado en el mismo `UPDATE`. Si un cambio anterior dejó la incidencia en un estado incompatible con la acción, el servidor responde 409.
 
@@ -151,7 +164,7 @@ Para ver los cuatro estados en una copia de la base de la cátedra, aplicá tamb
 
 **Modo oscuro.** Usa el atributo `data-bs-theme` de Bootstrap 5.3 y variables CSS propias para los colores de la app. La elección se aplica antes de pintar la página para que no parpadee.
 
-**Gráficos sin librerías.** Los gráficos del dashboard están hechos con SVG y CSS a partir de los datos de la API, sin dependencias externas, y usan los mismos colores de estado que el resto de la app: pendiente en ámbar, en proceso en azul, resuelta en verde y cancelada en rojo.
+**Gráficos sin librerías.** El dashboard usa SVG y CSS para mostrar los datos de la API. Los gráficos comparten los colores por estado del resto de la aplicación.
 
 **Middlewares de seguridad.** Además de lo que pide la consigna, el servidor usa `helmet` para las cabeceras HTTP y `express-rate-limit` para limitar los intentos de login.
 
@@ -180,7 +193,7 @@ Todos cuelgan de `/api/v1`. La documentación completa, con cuerpos y códigos d
 | POST, PUT, DELETE | `/areas` | Director |
 | GET, POST | `/usuarios` | Director |
 | GET, PUT | `/usuarios/{id}` | Director o titular de la cuenta. El titular no puede cambiar su propio rol y solo el Director puede cambiar el área |
-| DELETE | `/usuarios/{id}` | Director, para dar de baja otra cuenta |
+| DELETE | `/usuarios/{id}` | Director, únicamente para otras cuentas que permitan la baja |
 | PATCH | `/usuarios/{id}/avatar` | el propio usuario o el Director |
 | GET | `/avatares` | autenticado |
 

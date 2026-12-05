@@ -6,6 +6,12 @@ import { ROLES, SIN_RESOLVER, AREA_SISTEMAS } from "../../shared/constantes.js";
 import { hashearContrasenia } from "./auth.service.js";
 
 const CODIGO_CLAVE_DUPLICADA = "23505";
+const CUENTAS_DE_CATEDRA = new Set([
+  "pamalm@correo.com",
+  "carper@correo.com",
+  "cargom@correo.com",
+  "estren@correo.com",
+]);
 
 function esDirector(solicitante) {
   return solicitante && solicitante.rol === ROLES.DIRECTOR;
@@ -27,8 +33,12 @@ async function exigirSinIncidenciasSinResolver(usuario, accion) {
   }
 }
 
-function listarUsuarios() {
-  return usuariosDatos.listar();
+async function listarUsuarios() {
+  const usuarios = await usuariosDatos.listar();
+  return usuarios.map((usuario) => ({
+    ...usuario,
+    protegida: CUENTAS_DE_CATEDRA.has(usuario.usuario),
+  }));
 }
 
 function listarEmpleadosDeSistemas() {
@@ -86,6 +96,10 @@ async function actualizarUsuario(id, datos, solicitante) {
   }
 
   const cambiaRol = datos.rol !== undefined && Number(datos.rol) !== actual.rol;
+  const cambiaUsuario = datos.usuario !== undefined && datos.usuario !== actual.usuario;
+  if (CUENTAS_DE_CATEDRA.has(actual.usuario) && (cambiaRol || cambiaUsuario)) {
+    throw crearError(409, "El usuario y el rol de las cuentas originales están protegidos.");
+  }
   if (cambiaRol && esElMismo(id, solicitante)) {
     throw crearError(400, "No podés cambiar tu propio rol");
   }
@@ -116,6 +130,9 @@ async function desactivarUsuario(id, solicitante) {
   }
   const actual = await usuariosDatos.buscarCredencialesPorId(id);
   if (!actual) throw crearError(404, "Usuario no encontrado");
+  if (CUENTAS_DE_CATEDRA.has(actual.usuario)) {
+    throw crearError(409, "Las cuentas originales no se pueden dar de baja.");
+  }
   await exigirSinIncidenciasSinResolver(actual, "darlo de baja");
 
   return usuariosDatos.desactivar(id);

@@ -181,7 +181,9 @@ function pintarTabla() {
                   ${item.id_usuario === idUsuarioActual
                     ? '<span class="text-body-secondary">Tu cuenta</span>'
                     : `<button type="button" class="btn btn-editar btn-sm" data-accion="editar" data-id="${item.id_usuario}" aria-expanded="${editandoId === item.id_usuario}">Editar</button>
-                       <button type="button" class="btn btn-eliminar btn-sm" data-accion="eliminar" data-id="${item.id_usuario}">Dar de baja</button>`}
+                       ${item.protegida
+                         ? '<span class="text-body-secondary">Cuenta protegida</span>'
+                         : `<button type="button" class="btn btn-eliminar btn-sm" data-accion="eliminar" data-id="${item.id_usuario}">Dar de baja</button>`}`}
                 </td>`
               : ""
           }
@@ -242,11 +244,15 @@ function refrescarForm() {
 
   contenedor.querySelector("#campo-nombres").value = nombres;
   contenedor.querySelector("#campo-apellidos").value = apellidos;
-  contenedor.querySelector("#campo-usuario").value = nombreUsuario;
+  const protegida = usuarios.some((item) => item.id_usuario === editandoId && item.protegida);
+  const campoUsuario = contenedor.querySelector("#campo-usuario");
+  campoUsuario.value = nombreUsuario;
+  campoUsuario.readOnly = protegida;
   contenedor.querySelector("#campo-contrasenia").value = contrasenia;
   contenedor.querySelector("#campo-area").value = idArea;
   const campoRol = contenedor.querySelector("#campo-rol");
   campoRol.value = rol;
+  campoRol.disabled = protegida;
   contenedor.querySelector(".zona-contrasenia").hidden = Boolean(editandoId);
   contenedor.querySelector(".boton-guardar").textContent = editandoId
     ? "Guardar"

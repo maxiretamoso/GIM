@@ -5,6 +5,7 @@ import * as catalogos from "./pages/catalogos.js";
 import * as usuarios from "./pages/usuarios.js";
 import * as perfil from "./pages/perfil.js";
 import * as dashboard from "./pages/dashboard.js";
+import * as demo from "./pages/demo.js";
 import * as reportes from "./pages/reportes.js";
 import * as nueva from "./pages/nueva.js";
 import * as articulos from "./pages/articulos.js";
@@ -143,6 +144,12 @@ export async function enrutar() {
   const app = document.getElementById("app");
   cerrarMenuDelCelular();
   limpiarFondos();
+
+  if (rutaPedida === "/demo") {
+    usuarioEnPantalla = null;
+    demo.pintar(app, parametros);
+    return;
+  }
 
   if (!haySesion()) {
     usuarioEnPantalla = null;
