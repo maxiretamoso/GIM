@@ -2065,3 +2065,20 @@ h3 {
         to { transform: rotate(1turn); }
     }
 }
+
+@media (max-width: 480px) {
+    .barra-superior {
+        gap: 8px;
+        padding: 8px 10px;
+    }
+
+    .barra-derecha {
+        gap: 8px;
+    }
+
+    .titulo-app {
+        padding: .35rem .45rem;
+        font-size: .8rem;
+        overflow-wrap: anywhere;
+    }
+}
