@@ -283,7 +283,7 @@ h3 {
     background-color: var(--gim-marfil);
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
     transform: translateX(0);
-    transition: transform 380ms cubic-bezier(.42, 0, .22, 1), background-color 380ms ease;
+    transition: transform 650ms cubic-bezier(.42, 0, .58, 1), background-color 500ms ease;
 }
 
 .interruptor-tema[aria-checked="true"] .interruptor-perilla {
