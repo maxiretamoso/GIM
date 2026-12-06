@@ -59,14 +59,13 @@ function graficoPorEstado(resumen) {
     .join(", ");
 
   return `<div class="grafico-torta">
-    <svg viewBox="0 0 42 42" role="group" aria-label="Incidencias por estado. ${esc(descripcion)}">
-      <circle cx="21" cy="21" r="${RADIO_TORTA}" fill="none" stroke="var(--gim-borde)" stroke-width="6"></circle>
-      ${tramos}
-      <g role="button" tabindex="0" data-enlace="#/" class="torta-enlace" aria-label="Ver todas las incidencias">
-        <circle cx="21" cy="21" r="11" class="torta-fondo-centro"></circle>
-        <text x="21" y="23.5" text-anchor="middle" class="torta-centro">${resumen.total}</text>
-      </g>
-    </svg>
+    <div class="torta-figura">
+      <svg viewBox="0 0 42 42" role="group" aria-label="Incidencias por estado. ${esc(descripcion)}">
+        <circle cx="21" cy="21" r="${RADIO_TORTA}" fill="none" stroke="var(--gim-borde)" stroke-width="6"></circle>
+        ${tramos}
+      </svg>
+      <button type="button" data-enlace="#/" class="torta-enlace" aria-label="Ver todas las incidencias: ${resumen.total}">${resumen.total}</button>
+    </div>
     <ul class="referencias">${referencias}</ul>
   </div>`;
 }
@@ -244,11 +243,5 @@ export async function pintar(zona) {
   contenido.addEventListener("click", (evento) => {
     const control = evento.target.closest("[data-enlace]");
     if (control) window.location.hash = control.dataset.enlace;
-  });
-
-  contenido.querySelector(".torta-enlace")?.addEventListener("keydown", (evento) => {
-    if (evento.key !== "Enter" && evento.key !== " ") return;
-    evento.preventDefault();
-    window.location.hash = evento.currentTarget.dataset.enlace;
   });
 }
