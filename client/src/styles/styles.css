@@ -270,7 +270,7 @@ h3 {
     border-radius: 50%;
     background-color: var(--gim-marfil);
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
-    transition: transform 0.35s cubic-bezier(0.4, 0.2, 0.2, 1.2), background-color 0.35s;
+    transition: transform 440ms cubic-bezier(.28, .66, .22, 1.18), background-color 320ms ease;
 }
 
 .interruptor-tema[aria-checked="true"] .interruptor-perilla {
@@ -401,7 +401,7 @@ h3 {
 }
 
 .contenido-entrando {
-    animation: entrar-contenido 0.25s ease-out;
+    animation: entrar-contenido 240ms ease-out;
 }
 
 .entrada-app {
@@ -1980,4 +1980,46 @@ h3 {
 
 @media (prefers-reduced-motion: reduce) {
     .esqueleto span::after { display: none; }
+}
+
+
+#boton-ingresar[aria-busy="true"] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .55rem;
+}
+
+.gim-carga-boton {
+    width: 1em;
+    height: 1em;
+    border: .13em solid currentColor;
+    border-inline-end-color: transparent;
+    border-radius: 50%;
+}
+
+.app-con-menu .enlace-menu:is(:hover, :focus-visible) {
+    box-shadow: inset 2px 0 currentColor;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .contenido-listo > :not(.cargando) {
+        animation: entrar-contenido 320ms cubic-bezier(.22, .66, .3, 1);
+    }
+
+    .gim-carga-boton {
+        animation: girar-gim 680ms linear infinite;
+    }
+
+    .opcion-avatar img, .enlace-usuario .avatar {
+        transition: transform 260ms cubic-bezier(.22, .66, .3, 1);
+    }
+
+    .opcion-avatar:is(:hover, :focus-visible) img, .enlace-usuario:is(:hover, :focus-visible) .avatar {
+        transform: translateY(-2px) rotate(-4deg);
+    }
+
+    @keyframes girar-gim {
+        to { transform: rotate(1turn); }
+    }
 }

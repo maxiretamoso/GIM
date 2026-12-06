@@ -128,7 +128,7 @@ function salirDeLaCuenta() {
   setTimeout(() => {
     cerrarSesion();
     window.location.hash = "#/login";
-  }, DURACION_SALIDA_MS);
+  }, matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : DURACION_SALIDA_MS);
 }
 
 function pintarEstructura(app, ruta, usuario) {
@@ -185,4 +185,7 @@ export async function enrutar() {
   document.getElementById("contenido-principal").replaceWith(contenido);
 
   await RUTAS[ruta].pagina.pintar(contenido, permitida ? parametros : new URLSearchParams());
+  if (!contenido.isConnected) return;
+  contenido.classList.remove("contenido-entrando");
+  contenido.classList.add("contenido-listo");
 }

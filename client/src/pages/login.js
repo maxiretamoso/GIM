@@ -90,8 +90,10 @@ async function manejarEnvio(evento) {
 
   const usuario = campoUsuario.value.trim();
   zona.innerHTML = "";
+  if (boton.disabled) return;
   boton.disabled = true;
-  boton.textContent = "Ingresando...";
+  boton.setAttribute("aria-busy", "true");
+  boton.innerHTML = '<span class="gim-carga-boton" aria-hidden="true"></span> Ingresando…';
 
   try {
     const datos = await api.post("/auth/login", {
@@ -103,6 +105,7 @@ async function manejarEnvio(evento) {
   } catch (e) {
     zona.innerHTML = mensajeError(e.message);
     boton.disabled = false;
+    boton.removeAttribute("aria-busy");
     boton.textContent = "Ingresar";
   }
 }

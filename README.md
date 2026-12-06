@@ -35,6 +35,10 @@ La pantalla de ingreso muestra una cuenta para cada rol de demostración. Cada c
 - Filtro extra en la lista: "Sin asignar".
 - Administración de usuarios, áreas, categorías y artículos mediante bajas lógicas. En Usuarios, «+ Nuevo usuario» abre el alta y «Editar» despliega el formulario debajo de la fila. Las cuentas originales conservan su usuario, su rol y su estado activo.
 
+## Alojamiento
+
+Vercel aloja la aplicación y Neon hospeda PostgreSQL en producción. Los esquemas de gestión y de demostración están separados. Configurá las variables de conexión como secretos del entorno correspondiente y mantené la verificación TLS habilitada.
+
 ## Stack
 
 | Capa | Tecnología |
