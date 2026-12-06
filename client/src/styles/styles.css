@@ -2019,6 +2019,23 @@ h3 {
         transform: translateY(-2px) rotate(-4deg);
     }
 
+    .opcion-avatar img,
+    .avatar-barra[src*="/predefinidos/"],
+    .perfil-avatar[src*="/predefinidos/"] {
+        animation: saludar-avatar 3.1s ease-in-out both;
+    }
+
+    .opcion-avatar:is(:hover, :focus-visible) img,
+    .enlace-usuario:is(:hover, :focus-visible) .avatar {
+        animation: none;
+    }
+
+    @keyframes saludar-avatar {
+        0%, 100% { transform: none; }
+        30% { transform: translateY(-2px) rotate(-5deg) scale(1.025); }
+        62% { transform: translateY(-1px) rotate(3deg); }
+    }
+
     @keyframes girar-gim {
         to { transform: rotate(1turn); }
     }
